@@ -1,3 +1,4 @@
+#![cfg_attr(docsrs, feature(doc_cfg))]
 //! # yaml0 — YAML data format implementation for serde
 //!
 //! A YAML 1.2 best-effort parser and emmitter with the goals of:
@@ -208,7 +209,8 @@
 //! ## Design principles
 //!
 //! - **Spec-correct parser, pragmatic emitter:** Roundtrip-equal in *data*, not necessarily byte-identical in
-//!   *presentation* (comments, quoting, `|` markers, etc). See [`edit`] if you want byte-identical
+//!   *presentation* (comments, quoting, `|` markers, etc). See
+//!   [format-preserving edits](#format-preserving-edits) if you want byte-identical
 //!   round-trips including syntax choices!
 //! - **Zero-copy using `Cow<'a, str>`:** Plain and unescaped quoted scalars are borrowed slices of the input,
 //!   only allocated when escapes or folds force it.
@@ -229,6 +231,7 @@ mod value;
 pub use borrowed_value::BorrowedValue;
 pub use de::{from_str, from_value};
 #[cfg(feature = "edit")]
+#[cfg_attr(docsrs, doc(cfg(feature = "edit")))]
 pub use edit::{
     Applied, Change, Document, DocumentView, Edit, Located, NodeKind, Segment, SetOpts, SetOutcome,
     locate, parse_path, set, set_with,

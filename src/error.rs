@@ -1,3 +1,7 @@
+/// A parse, serialization or edit failure.
+///
+/// `line` and `col` are 1-based and set when the failure has a position in the
+/// source. Errors from serde and from the edit API carry neither.
 #[derive(Debug)]
 pub struct Error {
     pub msg: String,
@@ -5,6 +9,7 @@ pub struct Error {
     pub col: Option<usize>,
 }
 
+/// A [`Result`](std::result::Result) with this crate's [`Error`].
 pub type Result<T> = std::result::Result<T, Error>;
 
 impl std::fmt::Display for Error {

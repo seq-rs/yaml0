@@ -7,6 +7,11 @@ use serde::{
 
 use crate::BorrowedValue;
 
+/// An owned YAML value, carrying no lifetime.
+///
+/// The default dynamic data model, in the shape of `serde_json::Value`. Reach
+/// for [`BorrowedValue`] instead when you want fields that borrow out of the
+/// source. Convert either way with `From`.
 #[derive(Debug, Clone)]
 pub enum Value {
     Null,
