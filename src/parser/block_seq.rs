@@ -1,4 +1,4 @@
-use crate::{Parser, Result, BorrowedValue};
+use crate::{BorrowedValue, Parser, Result};
 
 impl<'a> Parser<'a> {
     /// Parse a block-style sequence at the given indent
@@ -21,6 +21,11 @@ impl<'a> Parser<'a> {
 
             if self.at_eof() {
                 // Stop when reaching EOF
+                break;
+            }
+
+            // A dash at col 1 belongs to an enclosing sequence at indent 0
+            if !items.is_empty() && indent != 0 && self.col == 1 && self.peek() == Some(b'-') {
                 break;
             }
 
@@ -139,6 +144,15 @@ mod tests {
         }
         // cursor should be at 'o' of "other"
         assert_eq!(p.peek(), Some(b'o'));
+    }
+
+    #[test]
+    fn nested_seq_stops_at_outer_item_at_column_one() {
+        let v: crate::Value = crate::from_str("- a:\n    - x\n- b: 1\n").unwrap();
+        let crate::Value::Seq(items) = v else {
+            panic!("expected Seq")
+        };
+        assert_eq!(items.len(), 2);
     }
 
     #[test]
